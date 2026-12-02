@@ -1,0 +1,3 @@
+settlement_id,consignor,sale_date,lot_number,description,result,hammer_price,commission_rate,commission_amount,charges,charges_description,advance_applied,net_due,payment_date,check_number,notes
+STL-EX-1,Example Consignor,2026-11-07,101,EXAMPLE - delete this row. Oak sideboard,sold_paid,850.00,0.25,212.50,40.00,Photography,0.00,597.50,2026-11-14,4417,net_due = hammer_price - commission_amount - charges - advance_applied; enter each charge and advance on one row only
+STL-EX-1,Example Consignor,2026-11-07,104,EXAMPLE - delete this row. Silver flatware set,sold_buyer_unpaid,1100.00,0.25,0.00,0.00,,0.00,0.00,,,Held until the buyer's payment clears; settle on a later statement

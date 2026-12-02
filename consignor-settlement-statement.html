@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F3EB; --panel: #FFFFFF; --ink: #14201B; --ink-soft: #3C463F;
+    --green: #112C25; --green-mid: #1D4438; --brass: #8A6530; --brick: #7A2626;
+    --brick-bg: rgba(122, 38, 38, 0.07); --rule: rgba(17, 44, 37, 0.18);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Spectral', Georgia, serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: var(--green-mid); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+  .measure { max-width: 640px; }
+  header { padding: 22px 0; border-bottom: 1px solid var(--rule); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+  .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  .brandmark { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+  .brandmark .icon-mark { width: 30px; height: 30px; flex-shrink: 0; background: var(--green); border-radius: 5px; display: flex; align-items: center; justify-content: center; }
+  .brandmark .icon-mark svg { width: 16px; height: 16px; color: var(--bg); }
+  .brandmark .text-stack { display: flex; flex-direction: column; line-height: 1.15; }
+  .brandmark .name { font-weight: 600; font-size: 18px; color: var(--green); letter-spacing: -0.01em; }
+  .brandmark .by { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.05em; color: var(--ink-soft); text-transform: uppercase; margin-top: 1px; }
+  nav { display: flex; align-items: center; gap: 30px; }
+  nav a { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--ink-soft); text-decoration: none; }
+  nav a:hover { color: var(--green); }
+  .btn-primary { display: inline-flex; align-items: center; gap: 6px; background: var(--green); color: var(--bg) !important; text-decoration: none; padding: 11px 20px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500; border-radius: 3px; border: 1px solid var(--green); }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-secondary { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: var(--green); text-decoration: none; padding: 11px 20px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; border-radius: 3px; border: 1px solid var(--green); }
+  .section-num { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass); display: block; margin-bottom: 12px; }
+  h1 { font-size: 44px; line-height: 1.1; font-weight: 600; margin: 0 0 18px; letter-spacing: -0.01em; text-wrap: balance; }
+  h2 { font-size: 28px; line-height: 1.2; font-weight: 600; margin: 0 0 12px; text-wrap: balance; }
+  h3 { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
+  p { margin: 0 0 14px; }
+  .lede { font-size: 19px; color: var(--ink-soft); }
+  .intro { padding: 60px 32px 36px; }
+  section { padding: 44px 0; }
+  .rule-top { border-top: 1px solid var(--rule); }
+  .video-frame { background: var(--green); border-radius: 6px; padding: 6px; box-shadow: 0 12px 40px rgba(17, 44, 37, 0.18); }
+  video { display: block; width: 100%; height: auto; border-radius: 3px; background: #000; }
+  .video-meta { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-top: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink-soft); }
+  .practice { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: start; }
+  .practice-card { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 24px 26px; }
+  .practice-card dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 14px 0 0; font-size: 15.5px; }
+  .practice-card dt { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink-soft); padding-top: 3px; }
+  .practice-card dd { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; }
+  .files { list-style: none; padding: 0; margin: 12px 0 0; }
+  .files li { display: grid; grid-template-columns: 200px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--rule); font-size: 15.5px; }
+  .files li:last-child { border-bottom: none; }
+  .files code { font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; color: var(--green); }
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+  .step { display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--rule); }
+  .step:last-child { border-bottom: none; }
+  .step .n { counter-increment: step; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--brass); padding-top: 6px; }
+  .step .n::before { content: counter(step, decimal-leading-zero); }
+  .step p { max-width: 640px; }
+  .step .note { border-left: 3px solid var(--brass); padding: 10px 14px; background: rgba(138, 101, 48, 0.08); font-size: 15px; margin-top: 10px; max-width: 640px; }
+  .step .caution { border-left-color: var(--brick); background: var(--brick-bg); }
+  .step img { display: block; width: 100%; max-width: 640px; border: 1px solid var(--rule); border-radius: 4px; margin: 14px 0 6px; }
+  .step figcaption { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-soft); margin-bottom: 8px; }
+  code { font-family: 'IBM Plex Mono', monospace; font-size: 0.92em; }
+  .checklist { list-style: none; padding: 0; margin: 0; max-width: 640px; }
+  .checklist li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px dashed var(--rule); font-size: 16px; }
+  .checklist li::before { content: ""; flex-shrink: 0; width: 18px; height: 18px; margin-top: 5px; border: 1.5px solid var(--green); border-radius: 3px; }
+  .final-cta { text-align: left; padding: 56px 0 64px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  footer { border-top: 1px solid var(--rule); padding: 36px 0; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+  .legal-links { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink-soft); width: 100%; margin-top: 8px; }
+  .legal-links a { color: var(--ink-soft); }
+  .legal-note { font-size: 13px; color: var(--ink-soft); max-width: 760px; margin: 10px 0 0; line-height: 1.5; width: 100%; }
+  .consent { font-size: 13px; color: var(--ink-soft); }
+  footer .tagline { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink-soft); }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+  @media (max-width: 860px) {
+    h1 { font-size: 34px; }
+    .practice { grid-template-columns: 1fr; }
+    .files li { grid-template-columns: 1fr; gap: 2px; }
+    .step { grid-template-columns: 40px 1fr; gap: 12px; }
+    nav { gap: 16px; }
+    nav a:not(.btn-primary) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<style>
+  .guide h2 { margin-top: 8px; }
+  .guide p, .guide li { max-width: 680px; }
+  .guide ul, .guide ol { padding-left: 22px; margin: 0 0 16px; }
+  .guide li { margin-bottom: 8px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 8px; }
+  .three div { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; }
+  .three .k { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--brass); }
+  .three .v { font-size: 15.5px; margin-top: 6px; }
+  .eq { text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--ink-soft); margin: 0 0 14px; }
+  table.exc { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--rule); font-size: 15.5px; margin: 12px 0 8px; }
+  table.exc th, table.exc td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.exc th { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--brass); font-weight: 500; }
+  .checklist { list-style: none; padding: 0; margin: 0; max-width: 680px; }
+  .checklist li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--rule); }
+  .checklist li::before { content: ""; width: 16px; height: 16px; border: 1.5px solid var(--green); border-radius: 3px; margin-top: 5px; }
+  .callout { border-left: 3px solid var(--brass); padding: 12px 16px; background: rgba(138,101,48,.08); max-width: 680px; margin: 14px 0; font-size: 15.5px; }
+  .callout.caution { border-left-color: var(--brick); background: var(--brick-bg); }
+  .cta-box { background: var(--green); color: var(--bg); border-radius: 6px; padding: 28px 30px; margin-top: 10px; }
+  .cta-box h2 { color: var(--bg); }
+  .cta-box p { color: rgba(246,243,235,.85); max-width: 640px; }
+  .cta-box .btn-primary { background: var(--bg); color: var(--green) !important; border-color: var(--bg); }
+  .cta-box a { color: var(--bg); }
+  .toc { font-family: 'IBM Plex Mono', monospace; font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 6px 0 0; }
+  .toc a { text-decoration: none; color: var(--ink-soft); } .toc a:hover { color: var(--green); }
+  @media print { header, footer, .cta-box, .toc { display: none; } body { background: #fff; font-size: 12.5pt; } section { padding: 14px 0; } }
+  @media (max-width: 720px) { .three { grid-template-columns: 1fr; } table.exc { font-size: 14px; } }
+</style>
+
+<style>
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.exc td.num, table.exc th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.exc tr.total td { font-weight: 600; border-top: 2px solid var(--rule); }
+  .guide details { padding: 12px 0; border-bottom: 1px solid var(--rule); max-width: 680px; }
+  .guide summary { cursor: pointer; font-weight: 600; }
+  .guide details p { margin-top: 8px; }
+  @media (max-width: 720px) { .table-scroll table.exc { min-width: 540px; } }
+</style>
+<title>Consignor Settlement Statement: What to Include (Free Template)</title>
+<meta name="description" content="What an auction or estate-sale consignor settlement statement should show: lots, hammer prices, buyer's premium, commission, charges, advances, unpaid lots and net due. Worked example and a free CSV template.">
+<link rel="canonical" href="https://getsaleledger.com/consignor-settlement-statement.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="SaleLedger"><meta property="og:title" content="Consignor Settlement Statement: What to Include (Free Template)"><meta property="og:description" content="What an auction or estate-sale consignor settlement statement should show: lots, hammer prices, buyer's premium, commission, charges, advances, unpaid lots and net due. Worked example and a free CSV template."><meta property="og:url" content="https://getsaleledger.com/consignor-settlement-statement.html"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Consignor settlement statement: what to include", "description": "What an auction or estate-sale consignor settlement statement should show: lots, hammer prices, buyer's premium, commission, charges, advances, unpaid lots and net due. Worked example and a free CSV template.", "url": "https://getsaleledger.com/consignor-settlement-statement.html", "datePublished": "2026-12-02", "publisher": {"@type": "Organization", "name": "Profitpin LLC", "url": "https://profitpingroup.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SaleLedger", "item": "https://getsaleledger.com/"}, {"@type": "ListItem", "position": 2, "name": "Consignor settlement statement", "item": "https://getsaleledger.com/consignor-settlement-statement.html"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should the buyer's premium appear on a consignor settlement statement?", "acceptedAnswer": {"@type": "Answer", "text": "Under the usual arrangement the buyer's premium is charged to the buyer and kept by the auction company, so it is not added to the consignor's proceeds. Many statements leave it off or show it as information only. If your consignment contract shares the premium with the consignor, show the shared amount as its own line."}}, {"@type": "Question", "name": "When should a lot the buyer has not paid for be settled?", "acceptedAnswer": {"@type": "Answer", "text": "Most houses settle a lot only after the buyer's payment has been received and has cleared. List unpaid lots on the statement as held, with nothing in the net due, and settle them on a later statement once the money is in the trust account. Follow your consignment contract and your state's auctioneer rules on timing."}}, {"@type": "Question", "name": "How does a settlement statement connect to the trust account?", "acceptedAnswer": {"@type": "Answer", "text": "Every amount still owed to consignors is money that should be in the trust or escrow account. The total of those balances, plus any buyer credits held, should agree with the trust ledger and with the bank balance adjusted for deposits in transit and outstanding checks."}}]}]</script>
+  <link rel="apple-touch-icon" href="/icon-512.png">
+</head>
+<body><div id="ppg-home-strip" style="background:#1f2a24;color:#fff;font:600 15px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;padding:10px 16px;text-align:center;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;align-items:center"><span>Free 30-day trial. No card, no automatic charge.</span><a href="https://license.getsaleledger.com/trial" style="background:#fff;color:#1f2a24;padding:7px 14px;border-radius:6px;text-decoration:none;font-weight:700">Start free trial</a><a href="https://apps.microsoft.com/detail/9N46593KX9HK?mode=direct&amp;cid=sd-strip-consignor-settlement-statement" style="color:#fff;text-decoration:underline;text-underline-offset:3px">or get it from the Microsoft Store</a></div>
+
+<header>
+  <div class="wrap header-inner">
+    <a href="/" class="brandmark">
+      <span class="icon-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3h11l3 3v15H5z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>
+      </span>
+      <span class="text-stack">
+        <span class="name">SaleLedger</span>
+        <span class="by">by ProfitPin</span>
+      </span>
+    </a>
+    <nav>
+      <a href="/#workflow">How it works</a>
+      <a href="/tutorial.html">Tutorial</a>
+      <a href="/#questions">Questions</a>
+      <a href="https://license.getsaleledger.com/trial" class="btn-primary">Start free trial</a>
+    </nav>
+  </div>
+</header>
+
+
+<div class="wrap intro">
+  <span class="section-num">SaleLedger · Guide · Free template</span>
+  <h1>Consignor settlement statement: what to include.</h1>
+  <p class="lede measure">The statement you send a consignor after an auction or estate sale is the record of what sold, what you kept and what you paid. Here is what belongs on it, a worked example where the numbers add up, the mistakes that cause disputes, and a free template.</p>
+  <p class="toc"><a href="#what">What it shows</a><a href="#example">Worked example</a><a href="#mistakes">Common mistakes</a><a href="#trust">Tie to the trust account</a><a href="#template">Free template</a><a href="#faq">Questions</a></p>
+</div>
+<section class="rule-top guide" id="what"><div class="wrap">
+  <h2>What a consignor settlement statement shows</h2>
+  <p>A good statement lets the consignor, your bookkeeper and anyone reviewing your records later follow every dollar from the hammer to the check without asking you a question. That usually means:</p>
+  <ul>
+    <li><b>Header details.</b> Your company, the consignor's name and account number, the sale (name, date, sale number) and the statement date.</li>
+    <li><b>The lot list.</b> Every lot the consignor placed in the sale: lot number, a short description and its result (sold and paid, sold but buyer unpaid, passed or unsold, withdrawn, returned).</li>
+    <li><b>Hammer price for each sold lot.</b> The winning bid, before any buyer's premium or sales tax.</li>
+    <li><b>Buyer's premium, handled clearly.</b> In the common arrangement the premium is paid by the buyer and kept by the house, so it is not part of the consignor's proceeds. Leave it off or show it as information only, never as money owed to the consignor, unless your contract shares it.</li>
+    <li><b>Commission.</b> The rate and the dollar amount, worked out on the basis your consignment contract states (usually the hammer price), per lot or in total.</li>
+    <li><b>Fees and charges.</b> Each one named with its amount: trucking or pickup, photography, cataloging, lot or listing fees, repairs, storage. One line per charge, not a single "fees" figure.</li>
+    <li><b>Advances.</b> Any money paid to the consignor before the sale, deducted once, with the date it was paid.</li>
+    <li><b>Unpaid and returned lots.</b> Lots the buyer has not paid for yet, shown as held with nothing in the net due, and lots going back to the consignor, with any charge for them.</li>
+    <li><b>Net due.</b> Proceeds from paid lots, less commission, less charges, less advances. Show the arithmetic, not just the answer.</li>
+    <li><b>Payment details.</b> Payment date and method, with the check number or transfer reference, so the payment can be matched to the bank statement.</li>
+  </ul>
+</div></section>
+<section class="rule-top guide" id="example"><div class="wrap">
+  <h2>Worked example</h2>
+  <p>Fictional figures. A consignor places five lots in an estate auction. The contract says 25% commission on the hammer price, a 15% buyer's premium charged to buyers and kept by the house, $150 trucking and $40 photography. The consignor took a $500 advance before the sale.</p>
+  <div class="table-scroll"><table class="exc"><thead><tr><th>Lot</th><th>Description</th><th>Result</th><th class="num">Hammer</th><th class="num">Commission 25%</th><th class="num">Net of commission</th></tr></thead><tbody>
+    <tr><td>101</td><td>Oak sideboard</td><td>Sold, paid</td><td class="num">$850.00</td><td class="num">$212.50</td><td class="num">$637.50</td></tr>
+    <tr><td>102</td><td>Pair of brass lamps</td><td>Sold, paid</td><td class="num">$120.00</td><td class="num">$30.00</td><td class="num">$90.00</td></tr>
+    <tr><td>103</td><td>Landscape oil painting</td><td>Sold, paid</td><td class="num">$2,400.00</td><td class="num">$600.00</td><td class="num">$1,800.00</td></tr>
+    <tr><td>104</td><td>Silver flatware set</td><td>Sold, buyer unpaid: held</td><td class="num">$1,100.00 held</td><td class="num">not yet</td><td class="num">$0.00</td></tr>
+    <tr><td>105</td><td>Wool area rug</td><td>Passed, returned</td><td class="num">none</td><td class="num">none</td><td class="num">$0.00</td></tr>
+    <tr class="total"><td colspan="3">Paid lots</td><td class="num">$3,370.00</td><td class="num">$842.50</td><td class="num">$2,527.50</td></tr>
+  </tbody></table></div>
+  <div class="table-scroll"><table class="exc"><tbody>
+    <tr><td>Hammer total, paid lots</td><td class="num">$3,370.00</td></tr>
+    <tr><td>Less commission (25% of $3,370.00)</td><td class="num">−$842.50</td></tr>
+    <tr><td>Less trucking</td><td class="num">−$150.00</td></tr>
+    <tr><td>Less photography</td><td class="num">−$40.00</td></tr>
+    <tr><td>Less advance paid before the sale</td><td class="num">−$500.00</td></tr>
+    <tr class="total"><td>Net due to consignor</td><td class="num">$1,837.50</td></tr>
+    <tr><td>Paid November 14, 2026, check no. 4417</td><td class="num">$1,837.50</td></tr>
+  </tbody></table></div>
+  <p>The buyer's premium on the paid lots (15% of $3,370.00 = $505.50) was paid by the buyers and kept by the house, so it does not appear in the consignor's figures. When the buyer of lot 104 pays, a second statement settles it: $1,100.00 less $275.00 commission = $825.00 due, because the charges and the advance were already taken on this statement.</p>
+</div></section>
+<section class="rule-top guide" id="mistakes"><div class="wrap">
+  <h2>Common mistakes</h2>
+  <ol>
+    <li><b>Paying on lots the buyer has not paid for.</b> If lot 104 had been settled with the rest, the consignor would have received $825.00 that is not in the account yet, so it would have come out of other consignors' money. Settle a lot after its payment is received and cleared.</li>
+    <li><b>Deducting a fee twice.</b> Trucking taken on the first statement and again on the follow-up statement for the held lot, or a charge taken on the statement that was already netted from the advance. Every charge should appear once, on one statement, on its own line.</li>
+    <li><b>Buyer's premium confusion.</b> Adding the premium to the consignor's proceeds, or working out commission on hammer plus premium when the contract says hammer. Both change the net due. Use the basis written in the contract and say which one on the statement.</li>
+    <li><b>Forgetting the advance.</b> An advance paid weeks earlier is easy to miss. Keep advances on the consignor's account so the statement picks them up.</li>
+    <li><b>A net figure with no workings.</b> A single number invites a phone call. Show each line so the consignor can check it.</li>
+  </ol>
+  <div class="callout caution">Some states regulate how auction proceeds are held and how soon consignors must be paid. Check your state's auctioneer rules and your consignment contract. This page explains record keeping; it is not legal or accounting advice.</div>
+</div></section>
+<section class="rule-top guide" id="trust"><div class="wrap">
+  <h2>How the statement ties to the trust account</h2>
+  <p>Buyer payments go into the trust or escrow account. Until a consignor is paid, their net due is money you are holding for them. Your commission, the buyer's premium and the charges become your money once earned, and should be moved out with a record of the transfer rather than left mixed in with consignor funds.</p>
+  <p>So at any month end, the total still owed to consignors, plus any buyer credits you hold, should equal the trust ledger balance and the bank balance adjusted for deposits in transit and outstanding checks. In the example, until check 4417 is written, $1,837.50 is owed to this consignor; once lot 104's buyer pays, another $825.00 is. If the totals do not agree, a statement was missed, entered twice or entered at the wrong amount.</p>
+  <p><a href="trust-account-check.html">Run the free three-way check</a> to compare the three totals in your browser, or read <a href="consignor-fund-reconciliation.html">consignor trust account reconciliation</a> for the full routine.</p>
+</div></section>
+<section class="rule-top guide" id="template"><div class="wrap">
+  <h2>Free consignor settlement template (CSV)</h2>
+  <p><a href="consignor-settlement-template.csv" download>Download consignor-settlement-template.csv</a>. One row per lot, with columns for the settlement number, consignor, sale date, lot, description, result, hammer price, commission rate and amount, charges, advance applied, net due, payment date, check number and notes. It opens in Excel, Google Sheets or Numbers. The two example rows are fictional: a paid lot, and a lot held because the buyer has not paid. Delete them before you use it.</p>
+  <p>Put each charge and the advance on one row only, so they are deducted once, and leave net due at zero for held lots until they are paid.</p>
+</div></section>
+<section class="rule-top guide" id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Should the buyer's premium appear on a consignor settlement statement?</summary><p>Under the usual arrangement the buyer's premium is charged to the buyer and kept by the auction company, so it is not added to the consignor's proceeds. Many statements leave it off or show it as information only. If your consignment contract shares the premium with the consignor, show the shared amount as its own line.</p></details>
+  <details><summary>When should a lot the buyer has not paid for be settled?</summary><p>Most houses settle a lot only after the buyer's payment has been received and has cleared. List unpaid lots on the statement as held, with nothing in the net due, and settle them on a later statement once the money is in the trust account. Follow your consignment contract and your state's auctioneer rules on timing.</p></details>
+  <details><summary>How does a settlement statement connect to the trust account?</summary><p>Every amount still owed to consignors is money that should be in the trust or escrow account. The total of those balances, plus any buyer credits held, should agree with the trust ledger and with the bank balance adjusted for deposits in transit and outstanding checks. Try the <a href="trust-account-check.html">free three-way check</a>.</p></details>
+</div></section>
+<section class="rule-top"><div class="wrap cta-box">
+  <span class="section-num" style="color:rgba(246,243,235,.7)">EVERY SETTLEMENT, MATCHED TO THE BANK</span>
+  <h2>Check that what you owe consignors matches the trust account.</h2>
+  <p>SaleLedger reads your trust ledger and bank statement, computes the three balances and names every exception, on your own computer. $129.00/month, 30-day no-card trial.</p>
+  <p><a href="https://license.getsaleledger.com/trial" class="btn-primary">Start free trial ↗</a></p>
+</div></section>
+
+<div class="wrap"><aside class="ms-store-cta" style="margin:40px 0 8px;padding:20px 22px;border:1px solid rgba(127,127,127,.35);border-radius:10px;display:flex;flex-wrap:wrap;gap:16px;align-items:center"><a href="https://apps.microsoft.com/detail/9N46593KX9HK?mode=direct&cid=sd-consignor-settlement-statement" rel="noopener"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="180" alt="Get SaleLedger from the Microsoft Store"></a><p style="margin:0;flex:1 1 260px">SaleLedger is in the Microsoft Store. Microsoft checks and signs Store apps, so Windows installs it without an unknown-publisher warning.</p></aside></div>
+<footer>
+  <div class="wrap footer-inner">
+    <a href="/" class="brandmark">
+      <span class="icon-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3h11l3 3v15H5z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>
+      </span>
+      <span class="text-stack">
+        <span class="name">SaleLedger</span>
+        <span class="by">by ProfitPin</span>
+      </span>
+    </a>
+    <span class="tagline">Practice files are fictional. Questions: <a href="mailto:support@getsaleledger.com">support@getsaleledger.com</a></span>
+    <div class="legal-links"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refunds.html">Refunds &amp; cancellation</a> · <a href="licenses.html">Third-party notices</a></div>
+    <p class="legal-note">Auction Flex, HiBid, and QuickBooks are trademarks of their respective owners. SaleLedger is independent software and is not affiliated with, endorsed by, or certified by them or by any state licensing board. SaleLedger checks records; it does not provide accounting or legal advice and does not file anything on your behalf.</p>
+  </div>
+</footer>
+<script src="/lead-source.js" defer></script>
+</body>
+</html>
