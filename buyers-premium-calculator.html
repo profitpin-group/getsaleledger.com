@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F3EB; --panel: #FFFFFF; --ink: #14201B; --ink-soft: #3C463F;
+    --green: #112C25; --green-mid: #1D4438; --brass: #8A6530; --brick: #7A2626;
+    --brick-bg: rgba(122, 38, 38, 0.07); --rule: rgba(17, 44, 37, 0.18);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Spectral', Georgia, serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: var(--green-mid); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+  .measure { max-width: 640px; }
+  header { padding: 22px 0; border-bottom: 1px solid var(--rule); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+  .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  .brandmark { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+  .brandmark .icon-mark { width: 30px; height: 30px; flex-shrink: 0; background: var(--green); border-radius: 5px; display: flex; align-items: center; justify-content: center; }
+  .brandmark .icon-mark svg { width: 16px; height: 16px; color: var(--bg); }
+  .brandmark .text-stack { display: flex; flex-direction: column; line-height: 1.15; }
+  .brandmark .name { font-weight: 600; font-size: 18px; color: var(--green); letter-spacing: -0.01em; }
+  .brandmark .by { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.05em; color: var(--ink-soft); text-transform: uppercase; margin-top: 1px; }
+  nav { display: flex; align-items: center; gap: 30px; }
+  nav a { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--ink-soft); text-decoration: none; }
+  nav a:hover { color: var(--green); }
+  .btn-primary { display: inline-flex; align-items: center; gap: 6px; background: var(--green); color: var(--bg) !important; text-decoration: none; padding: 11px 20px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500; border-radius: 3px; border: 1px solid var(--green); }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-secondary { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: var(--green); text-decoration: none; padding: 11px 20px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; border-radius: 3px; border: 1px solid var(--green); }
+  .section-num { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass); display: block; margin-bottom: 12px; }
+  h1 { font-size: 44px; line-height: 1.1; font-weight: 600; margin: 0 0 18px; letter-spacing: -0.01em; text-wrap: balance; }
+  h2 { font-size: 28px; line-height: 1.2; font-weight: 600; margin: 0 0 12px; text-wrap: balance; }
+  h3 { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
+  p { margin: 0 0 14px; }
+  .lede { font-size: 19px; color: var(--ink-soft); }
+  .intro { padding: 60px 32px 36px; }
+  section { padding: 44px 0; }
+  .rule-top { border-top: 1px solid var(--rule); }
+  .video-frame { background: var(--green); border-radius: 6px; padding: 6px; box-shadow: 0 12px 40px rgba(17, 44, 37, 0.18); }
+  video { display: block; width: 100%; height: auto; border-radius: 3px; background: #000; }
+  .video-meta { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-top: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink-soft); }
+  .practice { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: start; }
+  .practice-card { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 24px 26px; }
+  .practice-card dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 14px 0 0; font-size: 15.5px; }
+  .practice-card dt { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink-soft); padding-top: 3px; }
+  .practice-card dd { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; }
+  .files { list-style: none; padding: 0; margin: 12px 0 0; }
+  .files li { display: grid; grid-template-columns: 200px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--rule); font-size: 15.5px; }
+  .files li:last-child { border-bottom: none; }
+  .files code { font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; color: var(--green); }
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+  .step { display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--rule); }
+  .step:last-child { border-bottom: none; }
+  .step .n { counter-increment: step; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--brass); padding-top: 6px; }
+  .step .n::before { content: counter(step, decimal-leading-zero); }
+  .step p { max-width: 640px; }
+  .step .note { border-left: 3px solid var(--brass); padding: 10px 14px; background: rgba(138, 101, 48, 0.08); font-size: 15px; margin-top: 10px; max-width: 640px; }
+  .step .caution { border-left-color: var(--brick); background: var(--brick-bg); }
+  .step img { display: block; width: 100%; max-width: 640px; border: 1px solid var(--rule); border-radius: 4px; margin: 14px 0 6px; }
+  .step figcaption { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-soft); margin-bottom: 8px; }
+  code { font-family: 'IBM Plex Mono', monospace; font-size: 0.92em; }
+  .checklist { list-style: none; padding: 0; margin: 0; max-width: 640px; }
+  .checklist li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px dashed var(--rule); font-size: 16px; }
+  .checklist li::before { content: ""; flex-shrink: 0; width: 18px; height: 18px; margin-top: 5px; border: 1.5px solid var(--green); border-radius: 3px; }
+  .final-cta { text-align: left; padding: 56px 0 64px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  footer { border-top: 1px solid var(--rule); padding: 36px 0; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+  .legal-links { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink-soft); width: 100%; margin-top: 8px; }
+  .legal-links a { color: var(--ink-soft); }
+  .legal-note { font-size: 13px; color: var(--ink-soft); max-width: 760px; margin: 10px 0 0; line-height: 1.5; width: 100%; }
+  .consent { font-size: 13px; color: var(--ink-soft); }
+  footer .tagline { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink-soft); }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+  @media (max-width: 860px) {
+    h1 { font-size: 34px; }
+    .practice { grid-template-columns: 1fr; }
+    .files li { grid-template-columns: 1fr; gap: 2px; }
+    .step { grid-template-columns: 40px 1fr; gap: 12px; }
+    nav { gap: 16px; }
+    nav a:not(.btn-primary) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<style>
+  .guide h2 { margin-top: 8px; }
+  .guide p, .guide li { max-width: 680px; }
+  .guide ul, .guide ol { padding-left: 22px; margin: 0 0 16px; }
+  .guide li { margin-bottom: 8px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 8px; }
+  .three div { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; }
+  .three .k { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--brass); }
+  .three .v { font-size: 15.5px; margin-top: 6px; }
+  .eq { text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--ink-soft); margin: 0 0 14px; }
+  table.exc { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--rule); font-size: 15.5px; margin: 12px 0 8px; }
+  table.exc th, table.exc td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.exc th { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--brass); font-weight: 500; }
+  .checklist { list-style: none; padding: 0; margin: 0; max-width: 680px; }
+  .checklist li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--rule); }
+  .checklist li::before { content: ""; width: 16px; height: 16px; border: 1.5px solid var(--green); border-radius: 3px; margin-top: 5px; }
+  .callout { border-left: 3px solid var(--brass); padding: 12px 16px; background: rgba(138,101,48,.08); max-width: 680px; margin: 14px 0; font-size: 15.5px; }
+  .callout.caution { border-left-color: var(--brick); background: var(--brick-bg); }
+  .cta-box { background: var(--green); color: var(--bg); border-radius: 6px; padding: 28px 30px; margin-top: 10px; }
+  .cta-box h2 { color: var(--bg); }
+  .cta-box p { color: rgba(246,243,235,.85); max-width: 640px; }
+  .cta-box .btn-primary { background: var(--bg); color: var(--green) !important; border-color: var(--bg); }
+  .cta-box a { color: var(--bg); }
+  .toc { font-family: 'IBM Plex Mono', monospace; font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 6px 0 0; }
+  .toc a { text-decoration: none; color: var(--ink-soft); } .toc a:hover { color: var(--green); }
+  @media print { header, footer, .cta-box, .toc { display: none; } body { background: #fff; font-size: 12.5pt; } section { padding: 14px 0; } }
+  @media (max-width: 720px) { .three { grid-template-columns: 1fr; } table.exc { font-size: 14px; } }
+</style>
+
+<style>
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.exc td.num, table.exc th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.exc tr.total td { font-weight: 600; border-top: 2px solid var(--rule); }
+  .guide details { padding: 12px 0; border-bottom: 1px solid var(--rule); max-width: 680px; }
+  .guide summary { cursor: pointer; font-weight: 600; }
+  .guide details p { margin-top: 8px; }
+  @media (max-width: 720px) { .table-scroll table.exc { min-width: 540px; } }
+</style>
+<style>
+  .calc{border:1px solid var(--rule);border-radius:8px;padding:22px 24px;background:var(--panel);margin:18px 0;max-width:760px}
+  .calc fieldset{border:none;padding:0;margin:0 0 14px}.calc legend{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--brass);margin-bottom:8px}
+  .calc .row{display:grid;grid-template-columns:1fr 200px;gap:10px 16px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--rule)}
+  .calc .row label{font-size:15.5px}.calc .row small{display:block;color:var(--ink-soft);font-size:13px;line-height:1.4}
+  .calc input[type=text],.calc textarea{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid rgba(0,0,0,.25);border-radius:6px;background:#fff;text-align:right;font-variant-numeric:tabular-nums}
+  .calc textarea{min-height:120px;resize:vertical;font-family:'IBM Plex Mono',monospace;font-size:15px}
+  .calc .check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;font-size:15.5px}
+  .calc .check input{width:20px;height:20px;margin-top:3px;flex-shrink:0}
+  .result{margin-top:18px;border-radius:8px;padding:16px 18px;border:1px solid var(--rule)}
+  .result.ok{background:rgba(31,111,74,.08);border-color:rgba(31,111,74,.45)}.result.warn{background:rgba(138,101,48,.10);border-color:rgba(138,101,48,.5)}
+  .result .big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+  .result h3{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--brass);font-weight:500;margin:16px 0 0}
+  .result table{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}.result td{padding:6px 0;border-bottom:1px solid rgba(0,0,0,.1);vertical-align:top}.result td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+  .result tr.total td{font-weight:700;border-top:2px solid var(--rule)}
+  .result ul{margin:10px 0 0;padding-left:20px;font-size:14.5px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.actions button{font:inherit;font-size:14px;border:1px solid rgba(0,0,0,.3);border-radius:6px;padding:8px 14px;background:#fff;cursor:pointer}
+  @media (max-width:640px){.calc{padding:18px 16px}.calc .row{grid-template-columns:1fr}.result .big{font-size:26px}}
+  @media print{.actions,#ppg-trial-bar,#ppg-home-strip{display:none}}
+</style>
+<title>Auction Buyer's Premium Calculator (with Sales Tax) | SaleLedger</title>
+<meta name="description" content="Free buyer's premium calculator for auctions and estate sales: enter hammer prices, premium %, per-lot fees, card surcharge and sales tax to get the buyer's invoice total and what the house keeps vs. what the consignor is owed. Runs in your browser.">
+<link rel="canonical" href="https://getsaleledger.com/buyers-premium-calculator.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SaleLedger"><meta property="og:title" content="Auction Buyer's Premium Calculator (with Sales Tax)"><meta property="og:description" content="Free buyer's premium calculator for auctions and estate sales: enter hammer prices, premium %, per-lot fees, card surcharge and sales tax to get the buyer's invoice total and what the house keeps vs. what the consignor is owed. Runs in your browser."><meta property="og:url" content="https://getsaleledger.com/buyers-premium-calculator.html"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Auction buyer's premium calculator (with sales tax)", "description": "Free buyer's premium calculator for auctions and estate sales: enter hammer prices, premium %, per-lot fees, card surcharge and sales tax to get the buyer's invoice total and what the house keeps vs. what the consignor is owed. Runs in your browser.", "url": "https://getsaleledger.com/buyers-premium-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (browser)", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Profitpin LLC", "url": "https://profitpingroup.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SaleLedger", "item": "https://getsaleledger.com/"}, {"@type": "ListItem", "position": 2, "name": "Buyer's premium calculator", "item": "https://getsaleledger.com/buyers-premium-calculator.html"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is sales tax charged on the buyer's premium?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the state and on the buyer. Many states treat the buyer's premium as part of the taxable sale price, but the rules differ, and a buyer who gives you a valid resale or exemption certificate may owe no sales tax at all. Check your state department of revenue (or taxation) for your situation before you set up invoices."}}, {"@type": "Question", "name": "Who keeps the buyer's premium, the auction house or the consignor?", "acceptedAnswer": {"@type": "Answer", "text": "Under the usual arrangement the buyer's premium is charged to the buyer and kept by the auction house, and the consignor is paid on the hammer price less commission and charges. Your consignment contract decides: if it shares the premium with the consignor, show the shared amount as its own line on the settlement statement."}}, {"@type": "Question", "name": "Why track the buyer's premium separately from consignor money?", "acceptedAnswer": {"@type": "Answer", "text": "A buyer's payment usually lands in the trust or escrow account as one amount, but only the hammer price (less commission and charges) belongs to the consignor. The premium is the house's income and any sales tax collected is owed to the state. If they are not split out and moved with a recorded transfer, the trust ledger stops agreeing with what consignors are owed."}}]}]</script>
+  <link rel="apple-touch-icon" href="/icon-512.png">
+</head>
+<body><div id="ppg-home-strip" style="background:#1f2a24;color:#fff;font:600 15px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;padding:10px 16px;text-align:center;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;align-items:center"><span>Free 30-day trial. No card, no automatic charge.</span><a href="https://license.getsaleledger.com/trial" style="background:#fff;color:#1f2a24;padding:7px 14px;border-radius:6px;text-decoration:none;font-weight:700">Start free trial</a><a href="https://apps.microsoft.com/detail/9N46593KX9HK?mode=direct&amp;cid=sd-strip-buyers-premium-calculator" style="color:#fff;text-decoration:underline;text-underline-offset:3px">or get it from the Microsoft Store</a></div>
+
+<header>
+  <div class="wrap header-inner">
+    <a href="/" class="brandmark">
+      <span class="icon-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3h11l3 3v15H5z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>
+      </span>
+      <span class="text-stack">
+        <span class="name">SaleLedger</span>
+        <span class="by">by ProfitPin</span>
+      </span>
+    </a>
+    <nav>
+      <a href="/#workflow">How it works</a>
+      <a href="/tutorial.html">Tutorial</a>
+      <a href="/#questions">Questions</a>
+      <a href="https://license.getsaleledger.com/trial" class="btn-primary">Start free trial</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap intro">
+  <span class="section-num">SaleLedger · Free tool</span>
+  <h1>Auction buyer's premium calculator (with sales tax).</h1>
+  <p class="lede measure">Enter the hammer price of one lot or several, your buyer's premium and your sales tax rate. See the premium, the tax and the buyer's invoice total, and how the money splits between the house and the consignor. Nothing is uploaded; it runs in your browser.</p>
+  <p class="toc"><a href="#calculator">Calculator</a><a href="#tax">Sales tax on the premium</a><a href="#example">Worked example</a><a href="#trust">Premium and the trust account</a><a href="#faq">Questions</a></p>
+</div>
+
+<section class="rule-top guide" id="calculator"><div class="wrap">
+  <div class="calc">
+    <fieldset><legend>1 · Lots</legend>
+      <div class="row" style="grid-template-columns:1fr"><label for="lots">Hammer price of each lot<small>One lot per line, for example 850 or 2,400.00. The winning bid before premium and tax.</small></label><textarea id="lots" inputmode="decimal" placeholder="850.00&#10;120.00&#10;2,400.00" spellcheck="false"></textarea></div>
+    </fieldset>
+    <fieldset><legend>2 · Your terms of sale</legend>
+      <div class="row"><label for="bp">Buyer's premium %<small>Percent of the hammer price, worked out per lot</small></label><input type="text" id="bp" inputmode="decimal" placeholder="e.g. 15"></div>
+      <div class="row"><label for="flat">Flat fee per lot ($)<small>Optional, for example a lot or handling fee</small></label><input type="text" id="flat" inputmode="decimal" placeholder="0.00"></div>
+      <div class="row"><label for="sur">Online or card surcharge %<small>Optional. Applied to hammer + premium + per-lot fees, before tax</small></label><input type="text" id="sur" inputmode="decimal" placeholder="0"></div>
+      <div class="row"><label for="tax">Sales tax rate %<small>Your combined rate. Use 0 for a buyer with a valid resale or exemption certificate</small></label><input type="text" id="tax" inputmode="decimal" placeholder="e.g. 7.25"></div>
+      <label class="check"><input type="checkbox" id="taxbp"><span>Charge sales tax on the buyer's premium, per-lot fees and surcharge too<br><small style="color:var(--ink-soft);font-size:13px">Unticked: tax on the hammer price only. Whether your state taxes these charges is a question for your state revenue department (see below).</small></span></label>
+    </fieldset>
+    <div class="result" id="out" hidden aria-live="polite"></div>
+    <div class="actions"><button type="button" id="example-fill">Fill in the worked example</button><button type="button" id="print">Print / save as PDF</button><button type="button" id="reset">Clear</button></div>
+  </div>
+  <div class="callout caution">An arithmetic aid, not tax, legal or accounting advice. Amounts are rounded to the cent (half up): the premium per lot, the surcharge and the tax on the invoice total. Your auction software may round per line, so a one-cent difference is possible.</div>
+</div></section>
+
+<section class="rule-top guide" id="tax"><div class="wrap">
+  <h2>Does sales tax apply to the buyer's premium?</h2>
+  <p>There is no single answer. It depends on two things:</p>
+  <ul>
+    <li><b>Your state (and sometimes your city or county).</b> Many states treat the buyer's premium as part of the taxable price of the item, but the rules differ, and fees such as card surcharges or handling charges can be treated differently from the premium itself.</li>
+    <li><b>The buyer's status.</b> A dealer buying for resale who gives you a valid resale certificate, or an exempt organization with an exemption certificate, may owe no sales tax on the hammer or the premium. Keep the certificate on file with the invoice.</li>
+  </ul>
+  <p>Check with your state department of revenue (or department of taxation) before you set up your invoice template, and ask your accountant if you sell in more than one state or ship lots out of state. This page does not state any particular state's rule. The calculator lets you see both ways: tick or untick the box above.</p>
+</div></section>
+
+<section class="rule-top guide" id="example"><div class="wrap">
+  <h2>Worked example</h2>
+  <p>Fictional figures. A buyer wins three lots at an estate auction: $850.00, $120.00 and $2,400.00. Terms of sale: 15% buyer's premium, no per-lot fee, no surcharge, and a 7% sales tax rate for this example.</p>
+  <div class="table-scroll"><table class="exc"><thead><tr><th>Lot</th><th class="num">Hammer</th><th class="num">Premium 15%</th></tr></thead><tbody>
+    <tr><td>101 Oak sideboard</td><td class="num">$850.00</td><td class="num">$127.50</td></tr>
+    <tr><td>102 Pair of brass lamps</td><td class="num">$120.00</td><td class="num">$18.00</td></tr>
+    <tr><td>103 Landscape oil painting</td><td class="num">$2,400.00</td><td class="num">$360.00</td></tr>
+    <tr class="total"><td>Total</td><td class="num">$3,370.00</td><td class="num">$505.50</td></tr>
+  </tbody></table></div>
+  <div class="table-scroll"><table class="exc"><thead><tr><th></th><th class="num">Tax on hammer only</th><th class="num">Tax on hammer + premium</th></tr></thead><tbody>
+    <tr><td>Hammer + premium</td><td class="num">$3,875.50</td><td class="num">$3,875.50</td></tr>
+    <tr><td>Taxable amount</td><td class="num">$3,370.00</td><td class="num">$3,875.50</td></tr>
+    <tr><td>Sales tax 7%</td><td class="num">$235.90</td><td class="num">$271.29</td></tr>
+    <tr class="total"><td>Buyer's invoice total</td><td class="num">$4,111.40</td><td class="num">$4,146.79</td></tr>
+  </tbody></table></div>
+  <p>Either way the money splits the same: <b>$505.50</b> premium is the house's, <b>$3,370.00</b> hammer is the consignor's before commission, and the tax ($235.90 or $271.29) is collected for the state. With a 25% commission on the hammer, the house also earns $842.50 and the consignor's share before any charges is $2,527.50. The <a href="consignor-settlement-statement.html">consignor settlement statement guide</a> carries this same example through to the check.</p>
+</div></section>
+
+<section class="rule-top guide" id="trust"><div class="wrap">
+  <h2>Why the premium must be tracked apart from consignor money</h2>
+  <p>The buyer pays one invoice total, and that payment usually goes into your trust or escrow account as a single deposit. Only part of it belongs to the consignor. In the example, $4,146.79 arrives, but the consignor is owed $3,370.00 less commission, the $505.50 premium is the house's income, and $271.29 is sales tax you owe the state.</p>
+  <ul>
+    <li><b>Record the split when the payment arrives.</b> Post the hammer to the consignor's balance and the premium, fees and tax to their own accounts, not one lump sum.</li>
+    <li><b>Move the house's share out with a recorded transfer.</b> Earned premium and commission left sitting in the trust account make the account look over-funded and mix your money with consignors'.</li>
+    <li><b>Do not pay the consignor on the invoice total.</b> Commission is normally worked out on the hammer price; check the basis your consignment contract states.</li>
+  </ul>
+  <p>At month end, what you still owe consignors should agree with the trust ledger and the adjusted bank balance. <a href="trust-account-check.html">Run the free three-way check</a> to compare the three totals in your browser.</p>
+</div></section>
+
+<section class="rule-top guide" id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Is sales tax charged on the buyer's premium?</summary><p>It depends on the state and on the buyer. Many states treat the buyer's premium as part of the taxable sale price, but the rules differ, and a buyer who gives you a valid resale or exemption certificate may owe no sales tax at all. Check your state department of revenue (or taxation) for your situation before you set up invoices.</p></details>
+  <details><summary>Who keeps the buyer's premium, the auction house or the consignor?</summary><p>Under the usual arrangement the buyer's premium is charged to the buyer and kept by the auction house, and the consignor is paid on the hammer price less commission and charges. Your consignment contract decides: if it shares the premium with the consignor, show the shared amount as its own line on the <a href="consignor-settlement-statement.html">settlement statement</a>.</p></details>
+  <details><summary>Why track the buyer's premium separately from consignor money?</summary><p>A buyer's payment usually lands in the trust or escrow account as one amount, but only the hammer price (less commission and charges) belongs to the consignor. The premium is the house's income and any sales tax collected is owed to the state. If they are not split out and moved with a recorded transfer, the trust ledger stops agreeing with what consignors are owed.</p></details>
+</div></section>
+
+<section class="rule-top"><div class="wrap cta-box">
+  <span class="section-num" style="color:rgba(246,243,235,.7)">PREMIUM, TAX AND CONSIGNOR MONEY, KEPT APART</span>
+  <h2>Check that the trust account holds what consignors are owed.</h2>
+  <p>SaleLedger reads your trust ledger and bank statement, computes the three balances and names every exception, including house money left in the trust account, on your own computer. $129.00/month, 30-day no-card trial.</p>
+  <p><a href="https://license.getsaleledger.com/trial" class="btn-primary">Start free trial ↗</a></p>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <a href="/" class="brandmark">
+      <span class="icon-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3h11l3 3v15H5z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>
+      </span>
+      <span class="text-stack">
+        <span class="name">SaleLedger</span>
+        <span class="by">by ProfitPin</span>
+      </span>
+    </a>
+    <span class="tagline">Practice files are fictional. Questions: <a href="mailto:support@getsaleledger.com">support@getsaleledger.com</a></span>
+    <div class="legal-links"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refunds.html">Refunds &amp; cancellation</a> · <a href="licenses.html">Third-party notices</a></div>
+    <p class="legal-note">Auction Flex, HiBid, and QuickBooks are trademarks of their respective owners. SaleLedger is independent software and is not affiliated with, endorsed by, or certified by them or by any state licensing board. SaleLedger checks records; it does not provide accounting or legal advice and does not file anything on your behalf.</p>
+  </div>
+</footer>
+
+<script src="/lead-source.js" defer></script><div id="ppg-trial-bar" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:760px;margin:0 auto;background:#1f2a24;color:#fff;border-radius:12px;padding:14px 44px 14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.25);font:15px/1.45 system-ui,sans-serif">
+<button type="button" aria-label="Close" onclick="this.parentNode.hidden=true;try{sessionStorage.setItem('ppgbar','x')}catch(e){}" style="position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer">&times;</button>
+<strong>Keep buyer's premium and consignor money apart in your trust account every month.</strong> No card needed.
+<span style="display:inline-flex;flex-wrap:wrap;gap:10px;margin-top:8px;align-items:center"><a href="https://license.getsaleledger.com/trial" style="background:#fff;color:#1f2a24;padding:8px 14px;border-radius:8px;font-weight:700;text-decoration:none">Start the free 30-day trial</a>
+<a href="https://apps.microsoft.com/detail/9N46593KX9HK?mode=direct&cid=sd-tool-bar" style="color:#fff">or get SaleLedger from the Microsoft Store</a></span></div>
+<script>
+// BEGIN CALC
+// Strict amount parser (same rules as the three-way check). Returns {blank:true}, {ok:true,c:<cents>} or {ok:false}.
+function slParse(raw){
+  var s=String(raw==null?'':raw).trim(); if(s==='') return {blank:true};
+  if(s[0]==='$') s=s.slice(1).trim();
+  var m=/^((?:\d{1,3}(?:,\d{3})+)|\d*)(?:\.(\d{0,2}))?$/.exec(s);
+  if(!m || !/\d/.test(s)) return {ok:false};
+  var d=parseInt((m[1]||'0').replace(/,/g,''),10), c=parseInt(((m[2]||'')+'00').slice(0,2),10);
+  if(!isFinite(d) || d>100000000) return {ok:false};
+  return {ok:true,c:d*100+c};
+}
+// Percent parser: 0 to 100 with up to 3 decimals, optional trailing %. Returns thousandths of a percent.
+function slRate(raw){
+  var s=String(raw==null?'':raw).trim().replace(/\s*%$/,''); if(s==='') return {blank:true};
+  var m=/^(\d{0,3})(?:\.(\d{0,3}))?$/.exec(s);
+  if(!m || !/\d/.test(s)) return {ok:false};
+  var r=parseInt(m[1]||'0',10)*1000+parseInt(((m[2]||'')+'000').slice(0,3),10);
+  if(r>100000) return {ok:false};
+  return {ok:true,r:r};
+}
+// cents x rate (thousandths of a percent), rounded half up to the cent. Integer math only.
+function slPct(cents,r){ return Math.floor((cents*r+50000)/100000); }
+function slCompute(o){
+  var hammer=0, premium=0;
+  o.lots.forEach(function(c){ hammer+=c; premium+=slPct(c,o.bp); });
+  var fees=o.flat*o.lots.length, pre=hammer+premium+fees, surcharge=slPct(pre,o.sur);
+  var taxBase=o.taxAll?pre+surcharge:hammer, tax=slPct(taxBase,o.tax);
+  return {lots:o.lots.length, hammer:hammer, premium:premium, fees:fees, surcharge:surcharge, taxBase:taxBase, tax:tax,
+    total:pre+surcharge+tax, house:premium+fees+surcharge, consignor:hammer};
+}
+// END CALC
+(function(){
+  function fmt(c){ return '$'+Math.floor(c/100).toLocaleString('en-US')+'.'+String(c%100).padStart(2,'0'); }
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(x){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x];}); }
+  function rs(r){ var s=(r/1000).toFixed(3).replace(/\.?0+$/,''); return s+'%'; }
+  function mark(inp,bad){ if(bad){ inp.setAttribute('aria-invalid','true'); inp.style.borderColor='#7a2626'; inp.style.borderWidth='2px'; } else { inp.removeAttribute('aria-invalid'); inp.style.borderColor=''; inp.style.borderWidth=''; } }
+  var $=function(i){return document.getElementById(i);}, out=$('out'), sent=false;
+  var ins=['lots','bp','flat','sur','tax']; ins.forEach(function(i){ $(i).addEventListener('input',calc); }); $('taxbp').addEventListener('change',calc);
+  function calc(){
+    var errs=[], lots=[], any=false;
+    $('lots').value.split(/\r?\n/).forEach(function(line,k){ var p=slParse(line); if(p.blank) return; any=true;
+      if(p.ok) lots.push(p.c); else errs.push('Lot line '+(k+1)+': “'+esc(line.trim())+'”'); });
+    if(lots.reduce(function(a,b){return a+b;},0)>10000000000) errs.push('Hammer total: over $100,000,000, too large for this calculator');
+    mark($('lots'),errs.length>0);
+    var bp=slRate($('bp').value), flat=slParse($('flat').value), sur=slRate($('sur').value), tax=slRate($('tax').value);
+    [['bp',bp,"Buyer's premium %"],['flat',flat,'Flat fee per lot'],['sur',sur,'Surcharge %'],['tax',tax,'Sales tax rate %']].forEach(function(x){
+      if(!x[1].blank) any=true; var bad=!x[1].blank&&!x[1].ok; mark($(x[0]),bad); if(bad) errs.push(x[2]+': “'+esc($(x[0]).value.trim())+'”'); });
+    if(!any){ out.hidden=true; return; } out.hidden=false;
+    if(errs.length){ out.className='result warn'; out.innerHTML='<div class="big">CHECK YOUR ENTRIES</div><p style="margin:8px 0 0">These could not be read, so no result is shown:</p><ul>'+errs.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul><p style="margin:8px 0 0;font-size:14px">Amounts: digits with up to two decimals, for example 1,234.56. Percentages: 0 to 100, up to three decimals, for example 7.25.</p>'; return; }
+    var miss=[]; if(!lots.length) miss.push('at least one hammer price'); if(bp.blank) miss.push("the buyer's premium % (type 0 if you charge none)");
+    if(miss.length){ out.className='result warn'; out.innerHTML='<div class="big">NOT COMPLETE YET</div><p style="margin:8px 0 0">Enter '+miss.join(' and ')+'.</p>'; return; }
+    if(!flat.blank&&flat.c*lots.length>10000000000){ out.className='result warn'; out.innerHTML='<div class="big">CHECK YOUR ENTRIES</div><p style="margin:8px 0 0">Per-lot fees total over $100,000,000, too large for this calculator.</p>'; return; }
+    var taxAll=$('taxbp').checked, f=flat.blank?0:flat.c, s=sur.blank?0:sur.r, t=tax.blank?0:tax.r;
+    var r=slCompute({lots:lots,bp:bp.r,flat:f,sur:s,tax:t,taxAll:taxAll});
+    var h='<div style="font-size:14px;color:var(--ink-soft)">Buyer\'s invoice total, '+r.lots+' lot'+(r.lots===1?'':'s')+'</div><div class="big">'+fmt(r.total)+'</div>';
+    h+='<h3>Buyer\'s invoice</h3><table><tr><td>Hammer total</td><td>'+fmt(r.hammer)+'</td></tr><tr><td>Buyer\'s premium '+rs(bp.r)+(r.lots>1?' <span style="opacity:.6">(per lot, rounded)</span>':'')+'</td><td>'+fmt(r.premium)+'</td></tr>';
+    if(f) h+='<tr><td>Per-lot fees ('+r.lots+' × '+fmt(f)+')</td><td>'+fmt(r.fees)+'</td></tr>';
+    if(s) h+='<tr><td>Surcharge '+rs(s)+'</td><td>'+fmt(r.surcharge)+'</td></tr>';
+    h+='<tr><td>Sales tax '+rs(t)+' <span style="opacity:.6">on '+fmt(r.taxBase)+(taxAll?' (hammer + premium + fees + surcharge)':' (hammer only)')+'</span></td><td>'+fmt(r.tax)+'</td></tr><tr class="total"><td>Invoice total</td><td>'+fmt(r.total)+'</td></tr></table>';
+    h+='<h3>Where the money goes</h3><table><tr><td>Kept by the house <span style="opacity:.6">(premium'+(f?' + fees':'')+(s?' + surcharge':'')+')</span></td><td>'+fmt(r.house)+'</td></tr><tr><td>Owed to the consignor(s) <span style="opacity:.6">(hammer, before commission and charges)</span></td><td>'+fmt(r.consignor)+'</td></tr><tr><td>Sales tax collected for the state</td><td>'+fmt(r.tax)+'</td></tr><tr class="total"><td>Total received</td><td>'+fmt(r.total)+'</td></tr></table>';
+    var notes=[]; if(t===0) notes.push(tax.blank?'Sales tax rate left blank and counted as 0%.':'No sales tax charged (0%).');
+    if(s) notes.push('A surcharge usually offsets card or platform fees, so part of it may go straight back out to the processor.');
+    notes.push('Commission is not shown: it comes out of the consignor\'s hammer share on the settlement statement.');
+    h+='<ul>'+notes.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+    out.className='result ok'; out.innerHTML=h;
+    if(!sent){ sent=true; try{ document.dispatchEvent(new Event('ppg-tool-result')); }catch(e){} }
+  }
+  $('example-fill').onclick=function(){ $('lots').value='850.00\n120.00\n2,400.00'; $('bp').value='15'; $('flat').value=''; $('sur').value=''; $('tax').value='7'; $('taxbp').checked=true; calc(); };
+  $('print').onclick=function(){ window.print(); };
+  $('reset').onclick=function(){ ins.forEach(function(i){ $(i).value=''; mark($(i),false); }); $('taxbp').checked=false; out.hidden=true; };
+})();
+</script>
+<script>(function(){var b=document.getElementById('ppg-trial-bar');if(!b)return;var done=false;function used(){try{var k='pp_used_'+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');if(/^(localhost|127\.)/.test(location.hostname))return;var u='',c='';try{var L=JSON.parse(localStorage.getItem('profitpin_lead')||'null')||{};u=L.utm_source||'';c=/^e-[a-z0-9-]{3,60}$/.test(L.ref||'')?L.ref:''}catch(e){}var p='/tool-used'+location.pathname.replace(/\.html$/,''),h=function(x){return 'https://license.getsaleledger.com/growth/hit?'+new URLSearchParams({s:location.hostname,p:x,f:'0',r:'',u:u,t:String(Date.now())})};new Image().src=h(p);if(c)new Image().src=h('/@co/'+c+p)}catch(e){}}document.addEventListener('ppg-tool-result',used);function show(){if(done)return;done=true;try{if(sessionStorage.getItem('ppgbar'))return}catch(e){}setTimeout(function(){b.hidden=false},2500)}var m=document.querySelector('main')||document.body;var n=0;m.addEventListener('change',function(){if(++n>=4)show()});m.addEventListener('click',function(e){if(e.target.closest('button'))show()});})();</script>
+</body>
+</html>
