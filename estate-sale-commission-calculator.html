@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F3EB; --panel: #FFFFFF; --ink: #14201B; --ink-soft: #3C463F;
+    --green: #112C25; --green-mid: #1D4438; --brass: #8A6530; --brick: #7A2626;
+    --brick-bg: rgba(122, 38, 38, 0.07); --rule: rgba(17, 44, 37, 0.18);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Spectral', Georgia, serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: var(--green-mid); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+  .measure { max-width: 640px; }
+  header { padding: 22px 0; border-bottom: 1px solid var(--rule); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+  .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  .brandmark { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+  .brandmark .icon-mark { width: 30px; height: 30px; flex-shrink: 0; background: var(--green); border-radius: 5px; display: flex; align-items: center; justify-content: center; }
+  .brandmark .icon-mark svg { width: 16px; height: 16px; color: var(--bg); }
+  .brandmark .text-stack { display: flex; flex-direction: column; line-height: 1.15; }
+  .brandmark .name { font-weight: 600; font-size: 18px; color: var(--green); letter-spacing: -0.01em; }
+  .brandmark .by { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.05em; color: var(--ink-soft); text-transform: uppercase; margin-top: 1px; }
+  nav { display: flex; align-items: center; gap: 30px; }
+  nav a { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--ink-soft); text-decoration: none; }
+  nav a:hover { color: var(--green); }
+  .btn-primary { display: inline-flex; align-items: center; gap: 6px; background: var(--green); color: var(--bg) !important; text-decoration: none; padding: 11px 20px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500; border-radius: 3px; border: 1px solid var(--green); }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-secondary { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: var(--green); text-decoration: none; padding: 11px 20px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; border-radius: 3px; border: 1px solid var(--green); }
+  .section-num { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass); display: block; margin-bottom: 12px; }
+  h1 { font-size: 44px; line-height: 1.1; font-weight: 600; margin: 0 0 18px; letter-spacing: -0.01em; text-wrap: balance; }
+  h2 { font-size: 28px; line-height: 1.2; font-weight: 600; margin: 0 0 12px; text-wrap: balance; }
+  h3 { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
+  p { margin: 0 0 14px; }
+  .lede { font-size: 19px; color: var(--ink-soft); }
+  .intro { padding: 60px 32px 36px; }
+  section { padding: 44px 0; }
+  .rule-top { border-top: 1px solid var(--rule); }
+  .video-frame { background: var(--green); border-radius: 6px; padding: 6px; box-shadow: 0 12px 40px rgba(17, 44, 37, 0.18); }
+  video { display: block; width: 100%; height: auto; border-radius: 3px; background: #000; }
+  .video-meta { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-top: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink-soft); }
+  .practice { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: start; }
+  .practice-card { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 24px 26px; }
+  .practice-card dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 14px 0 0; font-size: 15.5px; }
+  .practice-card dt { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink-soft); padding-top: 3px; }
+  .practice-card dd { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 14px; }
+  .files { list-style: none; padding: 0; margin: 12px 0 0; }
+  .files li { display: grid; grid-template-columns: 200px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--rule); font-size: 15.5px; }
+  .files li:last-child { border-bottom: none; }
+  .files code { font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; color: var(--green); }
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+  .step { display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--rule); }
+  .step:last-child { border-bottom: none; }
+  .step .n { counter-increment: step; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--brass); padding-top: 6px; }
+  .step .n::before { content: counter(step, decimal-leading-zero); }
+  .step p { max-width: 640px; }
+  .step .note { border-left: 3px solid var(--brass); padding: 10px 14px; background: rgba(138, 101, 48, 0.08); font-size: 15px; margin-top: 10px; max-width: 640px; }
+  .step .caution { border-left-color: var(--brick); background: var(--brick-bg); }
+  .step img { display: block; width: 100%; max-width: 640px; border: 1px solid var(--rule); border-radius: 4px; margin: 14px 0 6px; }
+  .step figcaption { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-soft); margin-bottom: 8px; }
+  code { font-family: 'IBM Plex Mono', monospace; font-size: 0.92em; }
+  .checklist { list-style: none; padding: 0; margin: 0; max-width: 640px; }
+  .checklist li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px dashed var(--rule); font-size: 16px; }
+  .checklist li::before { content: ""; flex-shrink: 0; width: 18px; height: 18px; margin-top: 5px; border: 1.5px solid var(--green); border-radius: 3px; }
+  .final-cta { text-align: left; padding: 56px 0 64px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  footer { border-top: 1px solid var(--rule); padding: 36px 0; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+  .legal-links { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink-soft); width: 100%; margin-top: 8px; }
+  .legal-links a { color: var(--ink-soft); }
+  .legal-note { font-size: 13px; color: var(--ink-soft); max-width: 760px; margin: 10px 0 0; line-height: 1.5; width: 100%; }
+  .consent { font-size: 13px; color: var(--ink-soft); }
+  footer .tagline { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--ink-soft); }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+  @media (max-width: 860px) {
+    h1 { font-size: 34px; }
+    .practice { grid-template-columns: 1fr; }
+    .files li { grid-template-columns: 1fr; gap: 2px; }
+    .step { grid-template-columns: 40px 1fr; gap: 12px; }
+    nav { gap: 16px; }
+    nav a:not(.btn-primary) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<style>
+  .guide h2 { margin-top: 8px; }
+  .guide p, .guide li { max-width: 680px; }
+  .guide ul, .guide ol { padding-left: 22px; margin: 0 0 16px; }
+  .guide li { margin-bottom: 8px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 8px; }
+  .three div { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; }
+  .three .k { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--brass); }
+  .three .v { font-size: 15.5px; margin-top: 6px; }
+  .eq { text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--ink-soft); margin: 0 0 14px; }
+  table.exc { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--rule); font-size: 15.5px; margin: 12px 0 8px; }
+  table.exc th, table.exc td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.exc th { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--brass); font-weight: 500; }
+  .checklist { list-style: none; padding: 0; margin: 0; max-width: 680px; }
+  .checklist li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--rule); }
+  .checklist li::before { content: ""; width: 16px; height: 16px; border: 1.5px solid var(--green); border-radius: 3px; margin-top: 5px; }
+  .callout { border-left: 3px solid var(--brass); padding: 12px 16px; background: rgba(138,101,48,.08); max-width: 680px; margin: 14px 0; font-size: 15.5px; }
+  .callout.caution { border-left-color: var(--brick); background: var(--brick-bg); }
+  .cta-box { background: var(--green); color: var(--bg); border-radius: 6px; padding: 28px 30px; margin-top: 10px; }
+  .cta-box h2 { color: var(--bg); }
+  .cta-box p { color: rgba(246,243,235,.85); max-width: 640px; }
+  .cta-box .btn-primary { background: var(--bg); color: var(--green) !important; border-color: var(--bg); }
+  .cta-box a { color: var(--bg); }
+  .toc { font-family: 'IBM Plex Mono', monospace; font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 6px 0 0; }
+  .toc a { text-decoration: none; color: var(--ink-soft); } .toc a:hover { color: var(--green); }
+  @media print { header, footer, .cta-box, .toc { display: none; } body { background: #fff; font-size: 12.5pt; } section { padding: 14px 0; } }
+  @media (max-width: 720px) { .three { grid-template-columns: 1fr; } table.exc { font-size: 14px; } }
+</style>
+
+<style>
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.exc td.num, table.exc th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.exc tr.total td { font-weight: 600; border-top: 2px solid var(--rule); }
+  .guide details { padding: 12px 0; border-bottom: 1px solid var(--rule); max-width: 680px; }
+  .guide summary { cursor: pointer; font-weight: 600; }
+  .guide details p { margin-top: 8px; }
+  @media (max-width: 720px) { .table-scroll table.exc { min-width: 540px; } }
+</style>
+<style>
+  .calc{border:1px solid var(--rule);border-radius:8px;padding:22px 24px;background:var(--panel);margin:18px 0;max-width:760px}
+  .calc fieldset{border:none;padding:0;margin:0 0 14px}.calc legend{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--brass);margin-bottom:8px}
+  .calc .row{display:grid;grid-template-columns:1fr 200px;gap:10px 16px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--rule)}
+  .calc .row label{font-size:15.5px}.calc .row small{display:block;color:var(--ink-soft);font-size:13px;line-height:1.4}
+  .calc input[type=text],.calc textarea{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid rgba(0,0,0,.25);border-radius:6px;background:#fff;text-align:right;font-variant-numeric:tabular-nums}
+  .calc textarea{min-height:120px;resize:vertical;font-family:'IBM Plex Mono',monospace;font-size:15px}
+  .calc .check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;font-size:15.5px}
+  .calc .check input{width:20px;height:20px;margin-top:3px;flex-shrink:0}
+  .result{margin-top:18px;border-radius:8px;padding:16px 18px;border:1px solid var(--rule)}
+  .result.ok{background:rgba(31,111,74,.08);border-color:rgba(31,111,74,.45)}.result.warn{background:rgba(138,101,48,.10);border-color:rgba(138,101,48,.5)}
+  .result .big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+  .result h3{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--brass);font-weight:500;margin:16px 0 0}
+  .result table{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}.result td{padding:6px 0;border-bottom:1px solid rgba(0,0,0,.1);vertical-align:top}.result td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+  .result tr.total td{font-weight:700;border-top:2px solid var(--rule)}
+  .result ul{margin:10px 0 0;padding-left:20px;font-size:14.5px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.actions button{font:inherit;font-size:14px;border:1px solid rgba(0,0,0,.3);border-radius:6px;padding:8px 14px;background:#fff;cursor:pointer}
+  @media (max-width:640px){.calc{padding:18px 16px}.calc .row{grid-template-columns:1fr}.result .big{font-size:26px}}
+  @media print{.actions,#ppg-trial-bar,#ppg-home-strip{display:none}}
+</style>
+<style>
+  .calc .tier{display:grid;grid-template-columns:110px 1fr 160px;gap:8px 12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--rule);font-size:15.5px}
+  .calc .tier small{display:block;color:var(--ink-soft);font-size:13px;line-height:1.4}
+  .calc .modes{display:flex;flex-wrap:wrap;gap:8px 22px;padding:6px 0 4px;font-size:15.5px}.calc .modes label{display:flex;gap:8px;align-items:center}
+  .calc select{font:inherit;font-size:16px;padding:8px 10px;border:1px solid rgba(0,0,0,.25);border-radius:6px;background:#fff;width:100%}
+  .summary-line{font-family:'IBM Plex Mono',monospace;font-size:13.5px;background:#fff;border:1px dashed var(--rule);border-radius:6px;padding:10px 12px;margin-top:8px;line-height:1.5}
+  @media (max-width:640px){.calc .tier{grid-template-columns:1fr 1fr}.calc .tier .tl{grid-column:1 / -1}}
+</style>
+<title>Estate Sale Commission Calculator: What the Client Receives</title>
+<meta name="description" content="Free estate sale commission calculator: enter gross sales, a flat or tiered commission, minimum fee, card fees, sales tax, expenses and any advance to see the commission, the client's net payout and a statement summary. Runs in your browser.">
+<link rel="canonical" href="https://getsaleledger.com/estate-sale-commission-calculator.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SaleLedger"><meta property="og:title" content="Estate Sale Commission Calculator: What the Client Receives"><meta property="og:description" content="Free estate sale commission calculator: enter gross sales, a flat or tiered commission, minimum fee, card fees, sales tax, expenses and any advance to see the commission, the client's net payout and a statement summary. Runs in your browser."><meta property="og:url" content="https://getsaleledger.com/estate-sale-commission-calculator.html"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Estate sale commission calculator", "description": "Free estate sale commission calculator: enter gross sales, a flat or tiered commission, minimum fee, card fees, sales tax, expenses and any advance to see the commission, the client's net payout and a statement summary. Runs in your browser.", "url": "https://getsaleledger.com/estate-sale-commission-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (browser)", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Profitpin LLC", "url": "https://profitpingroup.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SaleLedger", "item": "https://getsaleledger.com/"}, {"@type": "ListItem", "position": 2, "name": "Estate sale commission calculator", "item": "https://getsaleledger.com/estate-sale-commission-calculator.html"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What commission percentage should an estate sale company charge?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single correct rate. Commission percentages vary by company, region, the size and contents of the sale and the services included, and the rate that applies is the one in the signed agreement with the client. Use the calculator with the exact rates, tiers and minimum fee your contract states."}}, {"@type": "Question", "name": "Is sales tax included in the commission?", "acceptedAnswer": {"@type": "Answer", "text": "Sales tax collected from buyers is not the company's or the client's money; it is owed to the state. This calculator leaves it out of the commission base and shows it separately. Whether and how sales tax applies to an estate sale depends on your state, so check with your state department of revenue."}}, {"@type": "Question", "name": "Where should the client's money be held until the settlement is paid?", "acceptedAnswer": {"@type": "Answer", "text": "Sale proceeds that belong to the client are usually kept in a separate trust or escrow bank account, not mixed with the company's operating money, and reconciled so the account balance agrees with what clients are owed. Your state rules and your contract decide the exact requirements."}}]}]</script>
+  <link rel="apple-touch-icon" href="/icon-512.png">
+</head>
+<body><div id="ppg-home-strip" style="background:#1f2a24;color:#fff;font:600 15px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;padding:10px 16px;text-align:center;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;align-items:center"><span>Free 30-day trial. No card, no automatic charge.</span><a href="https://license.getsaleledger.com/trial" style="background:#fff;color:#1f2a24;padding:7px 14px;border-radius:6px;text-decoration:none;font-weight:700">Start free trial</a><a href="https://apps.microsoft.com/detail/9N46593KX9HK?mode=direct&amp;cid=sd-strip-estate-sale-commission-calculator" style="color:#fff;text-decoration:underline;text-underline-offset:3px">or get it from the Microsoft Store</a></div>
+
+<header>
+  <div class="wrap header-inner">
+    <a href="/" class="brandmark">
+      <span class="icon-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3h11l3 3v15H5z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>
+      </span>
+      <span class="text-stack">
+        <span class="name">SaleLedger</span>
+        <span class="by">by ProfitPin</span>
+      </span>
+    </a>
+    <nav>
+      <a href="/#workflow">How it works</a>
+      <a href="/tutorial.html">Tutorial</a>
+      <a href="/#questions">Questions</a>
+      <a href="https://license.getsaleledger.com/trial" class="btn-primary">Start free trial</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap intro">
+  <span class="section-num">SaleLedger · Free tool</span>
+  <h1>Estate sale commission calculator: what the client receives.</h1>
+  <p class="lede measure">Enter the gross sales, the commission from your signed agreement (a flat rate or up to three tiers), any minimum fee, card fees, sales tax, expenses charged to the client and any advance. See the commission, the client's net payout, what the company keeps and a one-line statement summary. Nothing is uploaded; it runs in your browser.</p>
+  <p class="toc"><a href="#calculator">Calculator</a><a href="#how">How each piece works</a><a href="#example">Worked example</a><a href="#trust">Holding client funds</a><a href="#faq">Questions</a></p>
+</div>
+
+<section class="rule-top guide" id="calculator"><div class="wrap">
+  <div class="calc">
+    <fieldset><legend>1 · Sale totals</legend>
+      <div class="row"><label for="gross">Gross sales ($)<small>Everything sold, before sales tax</small></label><input type="text" id="gross" inputmode="decimal" placeholder="e.g. 28,450.00"></div>
+      <div class="row"><label for="stax">Sales tax collected ($)<small>Optional. Not part of the commission base; owed to the state</small></label><input type="text" id="stax" inputmode="decimal" placeholder="0.00"></div>
+    </fieldset>
+    <fieldset><legend>2 · Commission (from the signed agreement)</legend>
+      <div class="modes" role="radiogroup" aria-label="Commission method"><label><input type="radio" name="mode" id="mode-flat" value="flat" checked> Flat %</label><label><input type="radio" name="mode" id="mode-tier" value="tier"> Tiered %</label></div>
+      <div id="flat-box"><div class="row"><label for="rate">Commission %<small>Percent of gross sales</small></label><input type="text" id="rate" inputmode="decimal" placeholder="e.g. 30"></div></div>
+      <div id="tier-box" hidden>
+        <div class="tier"><span class="tl">Tier 1<small>% on the first $…</small></span><input type="text" id="r1" inputmode="decimal" placeholder="%" aria-label="Tier 1 rate %"><input type="text" id="a1" inputmode="decimal" placeholder="up to $" aria-label="Tier 1 applies up to this gross amount ($)"></div>
+        <div class="tier"><span class="tl">Tier 2<small>% above tier 1, up to $… (leave the limit blank if there is no tier 3)</small></span><input type="text" id="r2" inputmode="decimal" placeholder="%" aria-label="Tier 2 rate %"><input type="text" id="a2" inputmode="decimal" placeholder="up to $ (optional)" aria-label="Tier 2 applies up to this gross amount ($), optional"></div>
+        <div class="tier"><span class="tl">Tier 3<small>% on everything above the tier 2 limit</small></span><input type="text" id="r3" inputmode="decimal" placeholder="%" aria-label="Tier 3 rate %"><span></span></div>
+      </div>
+      <div class="row"><label for="minfee">Minimum fee ($)<small>Optional. If the commission works out lower, the minimum is charged instead</small></label><input type="text" id="minfee" inputmode="decimal" placeholder="0.00"></div>
+    </fieldset>
+    <fieldset><legend>3 · Card fees, expenses and advance</legend>
+      <div class="row"><label for="card">Card processing fee %<small>Optional</small></label><input type="text" id="card" inputmode="decimal" placeholder="e.g. 3"></div>
+      <div class="row"><label for="cardamt">Card sales ($)<small>Amount paid by card. Blank = all gross sales</small></label><input type="text" id="cardamt" inputmode="decimal" placeholder="all gross sales"></div>
+      <div class="row"><label for="cardwho">Card fees paid by<small>As your agreement states</small></label><select id="cardwho"><option value="client">The client (deducted from payout)</option><option value="company">The company (out of its commission)</option></select></div>
+      <div class="row"><label for="adv">Advertising charged to the client ($)</label><input type="text" id="adv" inputmode="decimal" placeholder="0.00"></div>
+      <div class="row"><label for="clean">Cleanup or haul-away charged to the client ($)</label><input type="text" id="clean" inputmode="decimal" placeholder="0.00"></div>
+      <div class="row"><label for="labor">Labor or other charges to the client ($)</label><input type="text" id="labor" inputmode="decimal" placeholder="0.00"></div>
+      <div class="row"><label for="advance">Advance already paid to the client ($)</label><input type="text" id="advance" inputmode="decimal" placeholder="0.00"></div>
+    </fieldset>
+    <div class="result" id="out" hidden aria-live="polite"></div>
+    <div class="actions"><button type="button" id="example-fill">Fill in the worked example</button><button type="button" id="print">Print / save as PDF</button><button type="button" id="reset">Clear</button></div>
+  </div>
+  <div class="callout caution">An arithmetic aid, not tax, legal or accounting advice. Each commission tier, the card fee and the minimum are rounded to the cent (half up). The signed agreement with the client decides the rates, the base and what can be deducted.</div>
+</div></section>
+
+<section class="rule-top guide" id="how"><div class="wrap">
+  <h2>How each piece works</h2>
+  <ul>
+    <li><b>Gross sales.</b> The total of everything sold, before sales tax. This is the usual commission base; check whether your agreement uses a different one.</li>
+    <li><b>Flat or tiered commission.</b> A flat rate is one percent of gross sales. A tiered rate applies each percent only to the slice of sales inside its band: for example one rate on the first $10,000, a second rate on the amount between $10,000 and $25,000, and a third rate on everything above. Commission percentages vary by company, by sale and by contract, so enter the rates from the signed agreement; this page does not suggest a rate.</li>
+    <li><b>Minimum fee.</b> Some agreements set a floor. If the percentage works out below it, the minimum is charged instead.</li>
+    <li><b>Card processing fees.</b> The processor keeps a percent of card payments. Your agreement says whether that comes off the client's payout or out of the company's commission; choose which above.</li>
+    <li><b>Sales tax.</b> Tax collected from buyers belongs to the state. It is not commission and not the client's money, so it is left out of the commission base and shown on its own line. Whether sales tax applies to your sales is a question for your state department of revenue.</li>
+    <li><b>Expenses charged to the client.</b> Advertising, cleanup, haul-away and labor are deducted only if the agreement allows it. They reimburse costs; they are not extra commission.</li>
+    <li><b>Advance.</b> Money already paid to the client before the sale is subtracted so it is not paid twice.</li>
+  </ul>
+  <p class="eq">Client net payout = gross sales − commission − card fees (if the client pays them) − expenses − advance</p>
+</div></section>
+
+<section class="rule-top guide" id="example"><div class="wrap">
+  <h2>Worked example</h2>
+  <p>Fictional figures and fictional terms for this example only. An estate sale brings in $28,450.00 of gross sales and $1,991.50 of sales tax. The agreement sets 35% on the first $10,000, 30% from $10,000 to $25,000 and 25% above $25,000, with a $2,500.00 minimum fee. $18,000.00 was paid by card at a 3% fee charged to the client. The client agreed to $350.00 advertising, $600.00 cleanup and $480.00 labor, and received a $1,000.00 advance.</p>
+  <div class="table-scroll"><table class="exc"><thead><tr><th>Line</th><th class="num">Amount</th></tr></thead><tbody>
+    <tr><td>Gross sales</td><td class="num">$28,450.00</td></tr>
+    <tr><td>Commission 35% on the first $10,000.00</td><td class="num">−$3,500.00</td></tr>
+    <tr><td>Commission 30% on the next $15,000.00</td><td class="num">−$4,500.00</td></tr>
+    <tr><td>Commission 25% on the remaining $3,450.00</td><td class="num">−$862.50</td></tr>
+    <tr><td>Card fees 3% on $18,000.00</td><td class="num">−$540.00</td></tr>
+    <tr><td>Advertising, cleanup and labor ($350.00 + $600.00 + $480.00)</td><td class="num">−$1,430.00</td></tr>
+    <tr><td>Advance paid before the sale</td><td class="num">−$1,000.00</td></tr>
+    <tr class="total"><td>Net payout to the client</td><td class="num">$16,617.50</td></tr>
+  </tbody></table></div>
+  <p>The commission is $8,862.50, above the $2,500.00 minimum, so the minimum does not apply. Buyers paid $30,441.50 in all ($28,450.00 + $1,991.50 tax), and it splits as: client $16,617.50, company commission $8,862.50, expenses $1,430.00 and the advance $1,000.00 recovered by the company, card processor $540.00, and $1,991.50 sales tax owed to the state. Those add back to $30,441.50. To lay this out line by line for the client, see the <a href="consignor-settlement-statement.html">consignor settlement statement guide</a>; for auction invoices with a buyer's premium, use the <a href="buyers-premium-calculator.html">buyer's premium calculator</a>.</p>
+</div></section>
+
+<section class="rule-top guide" id="trust"><div class="wrap">
+  <h2>Hold the client's money apart until it is paid</h2>
+  <p>Between the sale and the settlement check, most of the money collected belongs to the client and part of it to the state. It is usually kept in a separate trust or escrow bank account rather than the company's operating account, and the company moves its commission and reimbursed expenses out with a recorded transfer once the settlement is final. Your state rules and the agreement decide the exact requirements.</p>
+  <p>At month end, what you still owe clients should agree with the trust ledger and the adjusted bank balance. <a href="trust-account-check.html">Run the free three-way check</a> to compare the three totals in your browser.</p>
+</div></section>
+
+<section class="rule-top guide" id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>What commission percentage should an estate sale company charge?</summary><p>There is no single correct rate. Commission percentages vary by company, region, the size and contents of the sale and the services included, and the rate that applies is the one in the signed agreement with the client. Use the calculator with the exact rates, tiers and minimum fee your contract states.</p></details>
+  <details><summary>Is sales tax included in the commission?</summary><p>Sales tax collected from buyers is not the company's or the client's money; it is owed to the state. This calculator leaves it out of the commission base and shows it separately. Whether and how sales tax applies to an estate sale depends on your state, so check with your state department of revenue.</p></details>
+  <details><summary>Where should the client's money be held until the settlement is paid?</summary><p>Sale proceeds that belong to the client are usually kept in a separate trust or escrow bank account, not mixed with the company's operating money, and reconciled so the account balance agrees with what clients are owed. Your state rules and your contract decide the exact requirements. The <a href="trust-account-check.html">three-way check</a> compares the totals.</p></details>
+</div></section>
+
+<section class="rule-top"><div class="wrap cta-box">
+  <span class="section-num" style="color:rgba(246,243,235,.7)">CLIENT MONEY, COMMISSION AND TAX, KEPT APART</span>
+  <h2>Check that the trust account holds what clients are owed.</h2>
+  <p>SaleLedger reads your trust ledger and bank statement, computes the three balances and names every exception, including commission left in the trust account, on your own computer. $129.00/month, 30-day no-card trial.</p>
+  <p><a href="https://license.getsaleledger.com/trial" class="btn-primary">Start free trial ↗</a></p>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <a href="/" class="brandmark">
+      <span class="icon-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3h11l3 3v15H5z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>
+      </span>
+      <span class="text-stack">
+        <span class="name">SaleLedger</span>
+        <span class="by">by ProfitPin</span>
+      </span>
+    </a>
+    <span class="tagline">Practice files are fictional. Questions: <a href="mailto:support@getsaleledger.com">support@getsaleledger.com</a></span>
+    <div class="legal-links"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refunds.html">Refunds &amp; cancellation</a> · <a href="licenses.html">Third-party notices</a></div>
+    <p class="legal-note">Auction Flex, HiBid, and QuickBooks are trademarks of their respective owners. SaleLedger is independent software and is not affiliated with, endorsed by, or certified by them or by any state licensing board. SaleLedger checks records; it does not provide accounting or legal advice and does not file anything on your behalf.</p>
+  </div>
+</footer>
+<script src="/lead-source.js" defer></script><div id="ppg-trial-bar" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:760px;margin:0 auto;background:#1f2a24;color:#fff;border-radius:12px;padding:14px 44px 14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.25);font:15px/1.45 system-ui,sans-serif">
+<button type="button" aria-label="Close" onclick="this.parentNode.hidden=true;try{sessionStorage.setItem('ppgbar','x')}catch(e){}" style="position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer">&times;</button>
+<strong>Keep client money, commission and sales tax apart in your trust account every month.</strong> No card needed.
+<span style="display:inline-flex;flex-wrap:wrap;gap:10px;margin-top:8px;align-items:center"><a href="https://license.getsaleledger.com/trial" style="background:#fff;color:#1f2a24;padding:8px 14px;border-radius:8px;font-weight:700;text-decoration:none">Start the free 30-day trial</a>
+<a href="https://apps.microsoft.com/detail/9N46593KX9HK?mode=direct&cid=sd-tool-bar" style="color:#fff">or get SaleLedger from the Microsoft Store</a></span></div>
+<script>
+// BEGIN CALC
+// Strict amount parser (same rules as the three-way check). Returns {blank:true}, {ok:true,c:<cents>} or {ok:false}.
+function slParse(raw){
+  var s=String(raw==null?'':raw).trim(); if(s==='') return {blank:true};
+  if(s[0]==='$') s=s.slice(1).trim();
+  var m=/^((?:\d{1,3}(?:,\d{3})+)|\d*)(?:\.(\d{0,2}))?$/.exec(s);
+  if(!m || !/\d/.test(s)) return {ok:false};
+  var d=parseInt((m[1]||'0').replace(/,/g,''),10), c=parseInt(((m[2]||'')+'00').slice(0,2),10);
+  if(!isFinite(d) || d>100000000) return {ok:false};
+  return {ok:true,c:d*100+c};
+}
+// Percent parser: 0 to 100 with up to 3 decimals, optional trailing %. Returns thousandths of a percent.
+function slRate(raw){
+  var s=String(raw==null?'':raw).trim().replace(/\s*%$/,''); if(s==='') return {blank:true};
+  var m=/^(\d{0,3})(?:\.(\d{0,3}))?$/.exec(s);
+  if(!m || !/\d/.test(s)) return {ok:false};
+  var r=parseInt(m[1]||'0',10)*1000+parseInt(((m[2]||'')+'000').slice(0,3),10);
+  if(r>100000) return {ok:false};
+  return {ok:true,r:r};
+}
+// cents x rate (thousandths of a percent), rounded half up to the cent. Integer math only.
+function slPct(cents,r){ return Math.floor((cents*r+50000)/100000); }
+// o: gross, tax, tiers [{r, upTo (cents or null = no limit)}] (a flat rate is one tier with no limit),
+// min, cardRate, cardBase (cents or null = gross), cardClient (bool), expenses (cents), advance (cents). All cents.
+function slCompute(o){
+  var parts=[], prev=0, pct=0;
+  for(var i=0;i<o.tiers.length;i++){
+    var t=o.tiers[i], top=t.upTo==null?o.gross:Math.min(o.gross,t.upTo), slice=Math.max(0,top-prev);
+    var c=slPct(slice,t.r); parts.push({r:t.r,from:prev,slice:slice,c:c}); pct+=c;
+    if(t.upTo==null||o.gross<=t.upTo) break; prev=t.upTo;
+  }
+  var minApplied=o.min>pct, commission=minApplied?o.min:pct;
+  var cardBase=o.cardBase==null?o.gross:o.cardBase, card=slPct(cardBase,o.cardRate);
+  var cardToClient=o.cardClient?card:0;
+  var payout=o.gross-commission-cardToClient-o.expenses-o.advance;
+  var revenue=commission-(o.cardClient?0:card);
+  return {parts:parts, pctCommission:pct, minApplied:minApplied, commission:commission, cardBase:cardBase, card:card,
+    cardToClient:cardToClient, expenses:o.expenses, advance:o.advance, payout:payout, revenue:revenue, tax:o.tax,
+    collected:o.gross+o.tax};
+}
+// END CALC
+(function(){
+  function fmt(c){ var n=c<0; c=Math.abs(c); return (n?'−':'')+'$'+Math.floor(c/100).toLocaleString('en-US')+'.'+String(c%100).padStart(2,'0'); }
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(x){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x];}); }
+  function rs(r){ var s=(r/1000).toFixed(3).replace(/\.?0+$/,''); return s+'%'; }
+  function mark(inp,bad){ if(bad){ inp.setAttribute('aria-invalid','true'); inp.style.borderColor='#7a2626'; inp.style.borderWidth='2px'; } else { inp.removeAttribute('aria-invalid'); inp.style.borderColor=''; inp.style.borderWidth=''; } }
+  var $=function(i){return document.getElementById(i);}, out=$('out'), sent=false;
+  var amts=[['gross','Gross sales'],['stax','Sales tax collected'],['a1','Tier 1 limit'],['a2','Tier 2 limit'],['minfee','Minimum fee'],['cardamt','Card sales'],['adv','Advertising'],['clean','Cleanup'],['labor','Labor or other charges'],['advance','Advance']];
+  var rates=[['rate','Commission %'],['r1','Tier 1 %'],['r2','Tier 2 %'],['r3','Tier 3 %'],['card','Card processing fee %']];
+  var ins=amts.concat(rates).map(function(x){return x[0];});
+  ins.forEach(function(i){ $(i).addEventListener('input',calc); });
+  $('cardwho').addEventListener('change',calc);
+  function tiered(){ return $('mode-tier').checked; }
+  function setMode(){ $('flat-box').hidden=tiered(); $('tier-box').hidden=!tiered(); calc(); }
+  $('mode-flat').addEventListener('change',setMode); $('mode-tier').addEventListener('change',setMode);
+  function warn(title,body){ out.className='result warn'; out.innerHTML='<div class="big">'+title+'</div>'+body; }
+  function calc(){
+    var v={}, errs=[], any=false, T=tiered();
+    var activeRates=T?['r1','r2','r3']:['rate'], activeAmts=amts.map(function(x){return x[0];}).filter(function(k){return T||(k!=='a1'&&k!=='a2');});
+    amts.forEach(function(x){ var p=slParse($(x[0]).value); v[x[0]]=p; var on=activeAmts.indexOf(x[0])>=0; if(!on){ mark($(x[0]),false); return; }
+      if(!p.blank) any=true; var bad=!p.blank&&!p.ok; mark($(x[0]),bad); if(bad) errs.push(x[1]+': “'+esc($(x[0]).value.trim())+'”'); });
+    rates.forEach(function(x){ var p=slRate($(x[0]).value); v[x[0]]=p; var on=x[0]==='card'||activeRates.indexOf(x[0])>=0; if(!on){ mark($(x[0]),false); return; }
+      if(!p.blank) any=true; var bad=!p.blank&&!p.ok; mark($(x[0]),bad); if(bad) errs.push(x[1]+': “'+esc($(x[0]).value.trim())+'”'); });
+    if(!any){ out.hidden=true; return; } out.hidden=false;
+    if(errs.length){ warn('CHECK YOUR ENTRIES','<p style="margin:8px 0 0">These could not be read, so no result is shown:</p><ul>'+errs.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul><p style="margin:8px 0 0;font-size:14px">Amounts: digits with up to two decimals, for example 1,234.56. Percentages: 0 to 100, up to three decimals, for example 7.25.</p>'); return; }
+    function c(k){ return v[k].blank?0:v[k].c; }
+    var miss=[]; if(v.gross.blank) miss.push('the gross sales');
+    var tiers;
+    if(!T){ if(v.rate.blank) miss.push('the commission % (type 0 if there is none)'); else tiers=[{r:v.rate.r,upTo:null}]; }
+    else {
+      if(v.r1.blank||v.a1.blank) miss.push('the tier 1 rate and its upper limit');
+      if(v.r2.blank) miss.push('the tier 2 rate');
+      if(!v.a2.blank&&v.r3.blank) miss.push('the tier 3 rate (or clear the tier 2 limit)');
+      if(v.a2.blank&&!v.r3.blank) miss.push('the tier 2 upper limit (or clear the tier 3 rate)');
+    }
+    if(miss.length){ warn('NOT COMPLETE YET','<p style="margin:8px 0 0">Enter '+miss.join(', ')+'.</p>'); return; }
+    if(T){
+      if(v.a1.c<=0){ warn('CHECK YOUR ENTRIES','<p style="margin:8px 0 0">The tier 1 limit must be more than $0.00.</p>'); return; }
+      if(!v.a2.blank&&v.a2.c<=v.a1.c){ warn('CHECK YOUR ENTRIES','<p style="margin:8px 0 0">The tier 2 limit must be higher than the tier 1 limit.</p>'); return; }
+      tiers=[{r:v.r1.r,upTo:v.a1.c},{r:v.r2.r,upTo:v.a2.blank?null:v.a2.c}]; if(!v.a2.blank) tiers.push({r:v.r3.r,upTo:null});
+    }
+    var cardBase=v.cardamt.blank?null:v.cardamt.c;
+    if(cardBase!=null&&cardBase>v.gross.c+c('stax')){ warn('CHECK YOUR ENTRIES','<p style="margin:8px 0 0">Card sales are more than gross sales plus sales tax.</p>'); return; }
+    var expenses=c('adv')+c('clean')+c('labor');
+    var r=slCompute({gross:v.gross.c,tax:c('stax'),tiers:tiers,min:c('minfee'),cardRate:v.card.blank?0:v.card.r,cardBase:cardBase,cardClient:$('cardwho').value==='client',expenses:expenses,advance:c('advance')});
+    var h='<div style="font-size:14px;color:var(--ink-soft)">Net payout to the client</div><div class="big">'+fmt(r.payout)+'</div>';
+    h+='<h3>Settlement</h3><table><tr><td>Gross sales</td><td>'+fmt(v.gross.c)+'</td></tr>';
+    if(T) r.parts.forEach(function(p,i){ h+='<tr><td>Commission tier '+(i+1)+': '+rs(p.r)+' on '+fmt(p.slice)+'</td><td>−'+fmt(p.c)+'</td></tr>'; });
+    else h+='<tr><td>Commission '+rs(v.rate.r)+'</td><td>−'+fmt(r.pctCommission)+'</td></tr>';
+    if(r.minApplied) h+='<tr><td>Minimum fee top-up (minimum '+fmt(r.commission)+')</td><td>−'+fmt(r.commission-r.pctCommission)+'</td></tr>';
+    if(r.card) h+='<tr><td>Card fees '+rs(v.card.r)+' on '+fmt(r.cardBase)+(r.cardToClient?'':' <span style="opacity:.6">(paid by the company, not deducted)</span>')+'</td><td>'+(r.cardToClient?'−'+fmt(r.card):fmt(0))+'</td></tr>';
+    if(c('adv')) h+='<tr><td>Advertising</td><td>−'+fmt(c('adv'))+'</td></tr>';
+    if(c('clean')) h+='<tr><td>Cleanup or haul-away</td><td>−'+fmt(c('clean'))+'</td></tr>';
+    if(c('labor')) h+='<tr><td>Labor or other charges</td><td>−'+fmt(c('labor'))+'</td></tr>';
+    if(r.advance) h+='<tr><td>Advance already paid</td><td>−'+fmt(r.advance)+'</td></tr>';
+    h+='<tr class="total"><td>Net payout to the client</td><td>'+fmt(r.payout)+'</td></tr></table>';
+    h+='<h3>Where the money goes</h3><table><tr><td>Client (net payout)</td><td>'+fmt(r.payout)+'</td></tr><tr><td>Company commission'+(r.cardToClient||!r.card?'':' <span style="opacity:.6">(after '+fmt(r.card)+' card fees it pays)</span>')+'</td><td>'+fmt(r.revenue)+'</td></tr>';
+    if(r.expenses) h+='<tr><td>Expenses recovered <span style="opacity:.6">(reimbursement, not profit)</span></td><td>'+fmt(r.expenses)+'</td></tr>';
+    if(r.advance) h+='<tr><td>Advance recovered by the company</td><td>'+fmt(r.advance)+'</td></tr>';
+    if(r.card) h+='<tr><td>Card processor</td><td>'+fmt(r.card)+'</td></tr>';
+    if(r.tax) h+='<tr><td>Sales tax owed to the state</td><td>'+fmt(r.tax)+'</td></tr>';
+    h+='<tr class="total"><td>Total collected from buyers</td><td>'+fmt(r.collected)+'</td></tr></table>';
+    var sum='Gross sales '+fmt(v.gross.c)+' − commission '+fmt(r.commission)+(r.cardToClient?' − card fees '+fmt(r.cardToClient):'')+(r.expenses?' − expenses '+fmt(r.expenses):'')+(r.advance?' − advance '+fmt(r.advance):'')+' = due to client '+fmt(r.payout)+(r.tax?' (sales tax '+fmt(r.tax)+' held for the state)':'')+'.';
+    h+='<h3>Statement summary</h3><div class="summary-line">'+sum+'</div>';
+    var notes=[]; if(r.payout<0) notes.push('<b>The deductions are more than the gross sales:</b> under these figures the client would owe the company '+fmt(-r.payout)+'. Check the agreement.');
+    if(r.minApplied) notes.push('The percentage commission ('+fmt(r.pctCommission)+') is below the minimum fee, so the minimum is charged.');
+    if(r.card&&!v.cardamt.blank) notes.push('Card fees worked out on the card sales you entered, not on all gross sales.');
+    notes.push('Rates, tiers, minimum and deductions must follow the signed agreement with the client.');
+    h+='<ul>'+notes.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+    out.className=r.payout<0?'result warn':'result ok'; out.innerHTML=h;
+    if(!sent){ sent=true; try{ document.dispatchEvent(new Event('ppg-tool-result')); }catch(e){} }
+  }
+  $('example-fill').onclick=function(){ var e={gross:'28,450.00',stax:'1,991.50',r1:'35',a1:'10,000',r2:'30',a2:'25,000',r3:'25',minfee:'2,500.00',card:'3',cardamt:'18,000.00',adv:'350.00',clean:'600.00',labor:'480.00',advance:'1,000.00',rate:''};
+    Object.keys(e).forEach(function(k){ $(k).value=e[k]; }); $('mode-tier').checked=true; $('cardwho').value='client'; setMode(); };
+  $('print').onclick=function(){ window.print(); };
+  $('reset').onclick=function(){ ins.forEach(function(i){ $(i).value=''; mark($(i),false); }); $('mode-flat').checked=true; $('cardwho').value='client'; $('flat-box').hidden=false; $('tier-box').hidden=true; out.hidden=true; };
+})();
+</script>
+<script>(function(){var b=document.getElementById('ppg-trial-bar');if(!b)return;var done=false;function used(){try{var k='pp_used_'+location.pathname;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');if(/^(localhost|127\.)/.test(location.hostname))return;var u='',c='';try{var L=JSON.parse(localStorage.getItem('profitpin_lead')||'null')||{};u=L.utm_source||'';c=/^e-[a-z0-9-]{3,60}$/.test(L.ref||'')?L.ref:''}catch(e){}var p='/tool-used'+location.pathname.replace(/\.html$/,''),h=function(x){return 'https://license.getsaleledger.com/growth/hit?'+new URLSearchParams({s:location.hostname,p:x,f:'0',r:'',u:u,t:String(Date.now())})};new Image().src=h(p);if(c)new Image().src=h('/@co/'+c+p)}catch(e){}}document.addEventListener('ppg-tool-result',used);function show(){if(done)return;done=true;try{if(sessionStorage.getItem('ppgbar'))return}catch(e){}setTimeout(function(){b.hidden=false},2500)}var m=document.querySelector('main')||document.body;var n=0;m.addEventListener('change',function(){if(++n>=4)show()});m.addEventListener('click',function(e){if(e.target.closest('button'))show()});})();</script>
+</body>
+</html>
