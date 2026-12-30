@@ -7,7 +7,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SaleLedger">
   <meta property="og:title" content="SaleLedger — Auction trust account reconciliation software for auctioneers and estate sale companies">
-  <meta property="og:description" content="Windows software that reconciles an auction house's trust (escrow) account each month: consignor settlements, buyer payments, trust ledger, bank statement. Finds every out-of-balance item and prints a reproducible report. $129/month, 30-day no-card trial.">
+  <meta property="og:description" content="Windows software that reconciles an auction house's trust (escrow) account each month: consignor settlements, buyer payments, trust ledger, bank statement. Finds every out-of-balance item and prints a reproducible report. $19.99/month, 30-day no-card trial.">
   <meta property="og:url" content="https://getsaleledger.com/welcome.html">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://getsaleledger.com/welcome.html">
@@ -86,7 +86,7 @@
 
   <p class="muted" id="billing"></p>
   <p class="muted">Need to update your card or cancel? <a id="portal" href="#">Manage your subscription ↗</a>. Questions: <a href="mailto:support@getsaleledger.com">support@getsaleledger.com</a>.</p>
-  <p class="muted">Your subscription is governed by the <a href="terms.html">Terms of Service</a>, <a href="privacy.html">Privacy Policy</a>, and <a href="refunds.html">Refund &amp; cancellation policy</a>. It renews at $129.00/month until you cancel. If your checkout included free trial days, the date of your first charge is shown above; otherwise billing started today.</p>
+  <p class="muted">Your subscription is governed by the <a href="terms.html">Terms of Service</a>, <a href="privacy.html">Privacy Policy</a>, and <a href="refunds.html">Refund &amp; cancellation policy</a>. It renews at $19.99/month until you cancel. If your checkout included free trial days, the date of your first charge is shown above; otherwise billing started today.</p>
 </div>
 
 <div id="lookup" class="hidden">
@@ -129,7 +129,7 @@
       if (res.body.trial_end) {
         var end = new Date(res.body.trial_end * 1000);
         document.getElementById("billing").textContent =
-          "Your first charge of $129.00 is on " + end.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" }) +
+          "Your first charge of $19.99 is on " + end.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" }) +
           ". Cancel before then and you won't be charged.";
       }
       document.getElementById("copy").addEventListener("click", function () {
